@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DispatchOps — Factory Delay Dashboard</title>
+
+  <!-- Google Fonts: Barlow Condensed (industrial headers) + DM Mono (data readouts) + Outfit (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════
+       NAVBAR / HEADER
+  ═══════════════════════════════════════════════ -->
+  <header class="navbar">
+    <div class="navbar__brand">
+      <div class="navbar__icon">
+        <!-- Factory icon SVG -->
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 20V10L8 14V10L14 14V4L22 8V20H2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <rect x="9" y="16" width="3" height="4" rx="0.5" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="14" y="16" width="3" height="4" rx="0.5" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="navbar__title-block">
+        <span class="navbar__title">DispatchOps</span>
+        <span class="navbar__subtitle">Factory Delay Intelligence</span>
+      </div>
+    </div>
+
+    <div class="navbar__meta">
+      <div class="navbar__date" id="currentDate">—</div>
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        System Operational
+      </div>
+    </div>
+
+    <div class="navbar__actions">
+      <!-- Filter dropdown (UI only) -->
+      <div class="select-wrapper">
+        <select id="categoryFilter" class="select-input">
+          <option value="all">All Categories</option>
+          <option value="steel">Steel</option>
+          <option value="cement">Cement</option>
+          <option value="electronics">Electronics</option>
+          <option value="machinery">Machinery</option>
+          <option value="chemicals">Chemicals</option>
+        </select>
+      </div>
+
+      <!-- Export button (UI only) -->
+      <button class="btn-export" id="exportBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Export CSV
+      </button>
+
+      <!-- Dark mode toggle -->
+      <button class="btn-theme" id="themeToggle" title="Toggle theme">
+        <span class="theme-icon" id="themeIcon">☀</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════
+       MAIN CONTENT
+  ═══════════════════════════════════════════════ -->
+  <main class="main-container">
+
+    <!-- ── SECTION LABEL ── -->
+    <div class="section-label">
+      <span class="section-label__line"></span>
+      <span class="section-label__text">KEY PERFORMANCE METRICS</span>
+      <span class="section-label__line"></span>
+    </div>
+
+    <!-- ── METRIC CARDS ── -->
+    <section class="metrics-grid">
+
+      <div class="metric-card metric-card--primary" data-target="1250" data-suffix="">
+        <div class="metric-card__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="1" y="3" width="15" height="13" rx="1"/>
+            <path d="M16 8h4l3 3v5h-7V8z"/>
+            <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+          </svg>
+        </div>
+        <div class="metric-card__body">
+          <span class="metric-card__label">Total Dispatches</span>
+          <span class="metric-card__value" id="totalDispatches">0</span>
+          <span class="metric-card__trend trend-up">↑ 8.2% vs last month</span>
+        </div>
+        <div class="metric-card__bar" style="--fill: 100%"></div>
+      </div>
+
+      <div class="metric-card metric-card--danger" data-target="182" data-suffix="">
+        <div class="metric-card__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        </div>
+        <div class="metric-card__body">
+          <span class="metric-card__label">Delayed Dispatches</span>
+          <span class="metric-card__value" id="delayedDispatches">0</span>
+          <span class="metric-card__trend trend-down">↑ 3.1% vs last month</span>
+        </div>
+        <div class="metric-card__bar" style="--fill: 14.56%"></div>
+      </div>
+
+      <div class="metric-card metric-card--warning" data-target="2.4" data-suffix=" Days">
+        <div class="metric-card__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <div class="metric-card__body">
+          <span class="metric-card__label">Avg Delay Time</span>
+          <span class="metric-card__value" id="avgDelay">0</span>
+          <span class="metric-card__trend trend-down">↑ 0.3d vs last month</span>
+        </div>
+        <div class="metric-card__bar" style="--fill: 24%"></div>
+      </div>
+
+      <div class="metric-card metric-card--success" data-target="85" data-suffix="%">
+        <div class="metric-card__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+        </div>
+        <div class="metric-card__body">
+          <span class="metric-card__label">On-Time Rate</span>
+          <span class="metric-card__value" id="onTimeRate">0</span>
+          <span class="metric-card__trend trend-up">↑ 2.1% vs last month</span>
+        </div>
+        <div class="metric-card__bar" style="--fill: 85%"></div>
+      </div>
+
+      <div class="metric-card metric-card--info" data-target="47" data-suffix="">
+        <div class="metric-card__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+        </div>
+        <div class="metric-card__body">
+          <span class="metric-card__label">Pending Dispatches</span>
+          <span class="metric-card__value" id="pendingDispatches">0</span>
+          <span class="metric-card__trend trend-neutral">→ stable</span>
+        </div>
+        <div class="metric-card__bar" style="--fill: 3.76%"></div>
+      </div>
+
+    </section>
+
+    <!-- ── SECTION LABEL ── -->
+    <div class="section-label">
+      <span class="section-label__line"></span>
+      <span class="section-label__text">ANALYTICS & VISUALISATION</span>
+      <span class="section-label__line"></span>
+    </div>
+
+    <!-- ── CHARTS ROW 1: Bar + Doughnut ── -->
+    <section class="charts-grid">
+
+      <div class="chart-card chart-card--wide">
+        <div class="chart-card__header">
+          <div>
+            <h3 class="chart-card__title">Delay by Product Category</h3>
+            <p class="chart-card__desc">Delayed vs on-time dispatches per category</p>
+          </div>
+          <span class="chart-badge">Bar Chart</span>
+        </div>
+        <div class="chart-card__body">
+          <canvas id="barChart"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-card__header">
+          <div>
+            <h3 class="chart-card__title">On-Time vs Delayed</h3>
+            <p class="chart-card__desc">Overall dispatch distribution</p>
+          </div>
+          <span class="chart-badge">Doughnut</span>
+        </div>
+        <div class="chart-card__body chart-card__body--doughnut">
+          <canvas id="doughnutChart"></canvas>
+          <div class="doughnut-legend" id="doughnutLegend"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ── CHARTS ROW 2: Line ── -->
+    <section class="charts-grid charts-grid--single">
+
+      <div class="chart-card chart-card--full">
+        <div class="chart-card__header">
+          <div>
+            <h3 class="chart-card__title">Monthly Dispatch Trend</h3>
+            <p class="chart-card__desc">Total dispatches vs delays across 12 months — current fiscal year</p>
+          </div>
+          <div class="chart-header-right">
+            <span class="legend-dot legend-dot--primary"></span><span class="legend-label">Total</span>
+            <span class="legend-dot legend-dot--danger"></span><span class="legend-label">Delayed</span>
+            <span class="chart-badge">Line Chart</span>
+          </div>
+        </div>
+        <div class="chart-card__body">
+          <canvas id="lineChart"></canvas>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ── SECTION LABEL ── -->
+    <div class="section-label">
+      <span class="section-label__line"></span>
+      <span class="section-label__text">RECENT DELAYED DISPATCHES</span>
+      <span class="section-label__line"></span>
+    </div>
+
+    <!-- ── TABLE ── -->
+    <section class="table-section">
+      <div class="table-card">
+        <div class="table-card__header">
+          <h3 class="chart-card__title">Recent Delayed Dispatches</h3>
+          <div class="table-controls">
+            <input type="text" id="tableSearch" class="table-search" placeholder="Search orders…" />
+            <span class="table-count" id="tableCount">Showing all records</span>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table" id="delayTable">
+            <thead>
+              <tr>
+                <th data-sort="orderId">Order ID <span class="sort-icon">⇅</span></th>
+                <th data-sort="category">Category <span class="sort-icon">⇅</span></th>
+                <th data-sort="destination">Destination <span class="sort-icon">⇅</span></th>
+                <th data-sort="delayDays">Delay Days <span class="sort-icon">⇅</span></th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CATEGORY BREAKDOWN ── -->
+    <div class="section-label">
+      <span class="section-label__line"></span>
+      <span class="section-label__text">CATEGORY BREAKDOWN</span>
+      <span class="section-label__line"></span>
+    </div>
+
+    <section class="breakdown-grid" id="breakdownGrid">
+      <!-- Populated by JS -->
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <span>DispatchOps Dashboard &copy; 2025 — Internship Assignment Prototype</span>
+    <span>Built with Chart.js · Vanilla JS · No backend</span>
+  </footer>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast">Export initiated (UI demo only)</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
