@@ -47,4 +47,5 @@ A modern industrial dashboard prototype designed for monitoring product dispatch
 
 ---
 
+Deployed on Git
 Internship Assignment Prototype
