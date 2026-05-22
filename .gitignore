@@ -1,0 +1,32 @@
+.vercel
+.env*
+# ENV FILES
+
+.env
+.env.local
+.env.development.local
+.env.production.local
+
+# NODE MODULES
+
+node_modules/
+
+# VERCEL
+
+.vercel/
+
+# LOG FILES
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS FILES
+
+.DS_Store
+Thumbs.db
+
+# IDE FILES
+
+.vscode/
+.idea/

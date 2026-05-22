@@ -1,8 +1,11 @@
 export default async function handler(req, res) {
 
-  // Allow CORS
+  // CORS
 
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader(
+    'Access-Control-Allow-Origin',
+    '*'
+  );
 
   res.setHeader(
     'Access-Control-Allow-Methods',
@@ -14,37 +17,70 @@ export default async function handler(req, res) {
     'Content-Type'
   );
 
+  // OPTIONS
+
   if(req.method === 'OPTIONS') {
 
     return res.status(200).end();
+  }
+
+  // ONLY POST
+
+  if(req.method !== 'POST') {
+
+    return res.status(405).json({
+
+      error:'Method not allowed'
+    });
   }
 
   try {
 
     const { prompt } = req.body;
 
+    // VALIDATION
+
+    if(!prompt){
+
+      return res.status(400).json({
+
+        error:'Prompt is required'
+      });
+    }
+
+    // OPENROUTER REQUEST
+
     const response = await fetch(
-      "https://openrouter.ai/api/v1/chat/completions",
+
+      'https://openrouter.ai/api/v1/chat/completions',
+
       {
 
-        method: "POST",
+        method:'POST',
 
-        headers: {
+        headers:{
 
-          "Authorization":
+          'Authorization':
           `Bearer ${process.env.OPENROUTER_API_KEY}`,
 
-          "Content-Type": "application/json"
+          'Content-Type':'application/json',
+
+          'HTTP-Referer':
+          'https://factory-dispatch-dashboard.vercel.app',
+
+          'X-Title':
+          'Factory Dispatch Dashboard'
         },
 
-        body: JSON.stringify({
+        body:JSON.stringify({
 
-          model: "mistralai/mistral-7b-instruct",
+          model:
+          'meta-llama/llama-3-8b-instruct',
 
-          messages: [
+          messages:[
             {
-              role: "user",
-              content: prompt
+              role:'user',
+              content:prompt
             }
           ]
         })
@@ -53,15 +89,25 @@ export default async function handler(req, res) {
 
     const data = await response.json();
 
+    // DEBUG LOG
+
+    console.log(data);
+
+    // SEND RESPONSE
+
     return res.status(200).json(data);
 
   }
 
-  catch(error) {
+  catch(error){
+
+    console.error(error);
 
     return res.status(500).json({
 
-      error: "Internal Server Error"
+      error:'Internal Server Error',
+
+      details:error.message
     });
   }
 }

@@ -1,19 +1,21 @@
+# Complete Updated Project Files
+
+## 1. index.html
+
+```html
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <title>Factory Dispatch Intelligence Dashboard</title>
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   <link rel="stylesheet" href="style.css" />
@@ -27,14 +29,13 @@
 
     <div class="logo-section">
 
-      <div class="logo-box">
-        🏭
-      </div>
+      <div class="logo-box">🏭</div>
 
       <div>
         <h1 id="dashboardTitle">
           Factory Dispatch Intelligence Dashboard
         </h1>
+
         <p id="dashboardSubtitle">
           Mumbai Plant • Live Monitoring
         </p>
@@ -45,25 +46,22 @@
     <div class="nav-right">
 
       <div class="language-toggle">
+
         <button onclick="changeLanguage('en')">
           EN
         </button>
+
         <button onclick="changeLanguage('hi')">
           हिन्दी
         </button>
-        <button onclick="changeLanguage('mr')">
+
+        <button onclick="changeLanguage('gu')">
           ગુજરાતી
-        </button>  
-          
+        </button>
+
       </div>
 
-
-
       <div class="live-time" id="liveTime"></div>
-
-      <button class="theme-btn" id="themeToggle">
-        ☀
-      </button>
 
     </div>
 
@@ -77,7 +75,7 @@
       Overall Dispatch Health: GOOD
     </h3>
 
-    <p id ="summaryText">
+    <p id="summaryText">
       85% on-time deliveries achieved this month.
       Operational efficiency remains stable.
     </p>
@@ -89,51 +87,75 @@
   <section class="metrics-grid">
 
     <div class="metric-card blue">
-      <span class="metric-title">Total Dispatches</span>
+      <span class="metric-title" id="metric1Title">
+        Total Dispatches
+      </span>
+
       <h2 id="totalDispatches">0</h2>
-      <p>↑ 8% this month</p>
+
+      <p id="metric1Desc">
+        ↑ 8% this month
+      </p>
     </div>
 
     <div class="metric-card red">
-      <span class="metric-title">Delayed Dispatches</span>
+      <span class="metric-title" id="metric2Title">
+        Delayed Dispatches
+      </span>
+
       <h2 id="delayedDispatches">0</h2>
-      <p>Needs monitoring</p>
+
+      <p id="metric2Desc">
+        Needs monitoring
+      </p>
     </div>
 
     <div class="metric-card orange">
-      <span class="metric-title">Avg Delay Time</span>
+      <span class="metric-title" id="metric3Title">
+        Avg Delay Time
+      </span>
+
       <h2 id="avgDelay">0</h2>
-      <p>Operational bottleneck</p>
+
+      <p id="metric3Desc">
+        Operational bottleneck
+      </p>
     </div>
 
     <div class="metric-card green">
-      <span class="metric-title">On-Time Rate</span>
+      <span class="metric-title" id="metric4Title">
+        On-Time Rate
+      </span>
+
       <h2 id="onTimeRate">0</h2>
-      <p>Healthy performance</p>
+
+      <p id="metric4Desc">
+        Healthy performance
+      </p>
     </div>
 
     <div class="metric-card cyan">
-      <span class="metric-title">Pending Dispatches</span>
+      <span class="metric-title" id="metric5Title">
+        Pending Dispatches
+      </span>
+
       <h2 id="pendingDispatches">0</h2>
-      <p>Current dispatch queue</p>
+
+      <p id="metric5Desc">
+        Current dispatch queue
+      </p>
     </div>
 
     <div class="metric-card green">
-      <span class="metric-title">Dispatch Efficiency</span>
+      <span class="metric-title" id="metric6Title">
+        Dispatch Efficiency
+      </span>
+
       <h2 id="dispatchEfficiency">0</h2>
-      <p>Excellent workflow</p>
-    </div>
 
-    <div class="metric-card red critical-card">
-      <span class="metric-title">Critical Delays</span>
-      <h2 id="criticalDelays">0</h2>
-      <p>Requires immediate attention</p>
-    </div>
-
-    <div class="metric-card orange">
-      <span class="metric-title">Avg Processing Time</span>
-      <h2 id="avgProcessingTime">0</h2>
-      <p>Warehouse efficiency</p>
+      <p id="metric6Desc">
+        Excellent workflow
+      </p>
     </div>
 
   </section>
@@ -145,7 +167,9 @@
     <div class="chart-card">
 
       <div class="chart-header">
-        <h3>Delay by Product Category</h3>
+        <h3 id="chart1Title">
+          Delay by Product Category
+        </h3>
       </div>
 
       <canvas id="barChart"></canvas>
@@ -155,26 +179,12 @@
     <div class="chart-card">
 
       <div class="chart-header">
-        <h3>On-Time vs Delayed</h3>
+        <h3 id="chart2Title">
+          On-Time vs Delayed
+        </h3>
       </div>
 
       <canvas id="pieChart"></canvas>
-
-    </div>
-
-  </section>
-
-  <!-- LINE CHART -->
-
-  <section class="line-chart-section">
-
-    <div class="chart-card">
-
-      <div class="chart-header">
-        <h3>Monthly Dispatch Trend</h3>
-      </div>
-
-      <canvas id="lineChart"></canvas>
 
     </div>
 
@@ -187,7 +197,9 @@
     <div class="insights-card">
 
       <div class="chart-header">
-        <h3>AI Operational Insights</h3>
+        <h3 id="insightsTitle">
+          AI Operational Insights
+        </h3>
       </div>
 
       <div id="aiInsights">
@@ -210,7 +222,9 @@
 
       <div class="table-header">
 
-        <h3>Recent Delayed Dispatches</h3>
+        <h3 id="tableTitle">
+          Recent Delayed Dispatches
+        </h3>
 
         <input
           type="text"
@@ -227,11 +241,11 @@
           <thead>
 
             <tr>
-              <th>Order ID</th>
-              <th>Category</th>
-              <th>Destination</th>
-              <th>Delay Days</th>
-              <th>Status</th>
+              <th id="th1">Order ID</th>
+              <th id="th2">Category</th>
+              <th id="th3">Destination</th>
+              <th id="th4">Delay Days</th>
+              <th id="th5">Status</th>
             </tr>
 
           </thead>
@@ -246,15 +260,63 @@
 
   </section>
 
-  <!-- FOOTER -->
+  <!-- CHATBOT -->
+
+  <div class="chatbot-container">
+
+    <div class="chatbot-header">
+      <h3 id="chatbotTitle">
+        AI Operations Assistant
+      </h3>
+    </div>
+
+    <div class="chat-suggestions">
+
+      <button onclick="askSuggestion(this)">
+        Which category has highest delays?
+      </button>
+
+      <button onclick="askSuggestion(this)">
+        Give dispatch summary
+      </button>
+
+      <button onclick="askSuggestion(this)">
+        Which dispatches are critical?
+      </button>
+
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+
+      <div class="bot-message">
+        Hello! Ask anything about dispatch operations.
+      </div>
+
+    </div>
+
+    <div class="chat-input-area">
+
+      <input
+        type="text"
+        id="chatInput"
+        placeholder="Ask a question..."
+      />
+
+      <button onclick="sendMessage()">
+        Send
+      </button>
+
+    </div>
+
+  </div>
 
   <footer class="footer">
-
-    Factory Dispatch Operations Intelligence Dashboard • Internship Prototype • 2026
-
+    Factory Dispatch Dashboard • AI Powered • 2026
   </footer>
 
   <script src="script.js"></script>
 
 </body>
 </html>
+```
+
