@@ -32,13 +32,32 @@
       </div>
 
       <div>
-        <h1>Factory Dispatch Intelligence Dashboard</h1>
-        <p>Mumbai Plant • Live Monitoring</p>
+        <h1 id="dashboardTitle">
+          Factory Dispatch Intelligence Dashboard
+        </h1>
+        <p id="dashboardSubtitle">
+          Mumbai Plant • Live Monitoring
+        </p>
       </div>
 
     </div>
 
     <div class="nav-right">
+
+      <div class="language-toggle">
+        <button onclick="changeLanguage('en')">
+          EN
+        </button>
+        <button onclick="changeLanguage('hi')">
+          हिन्दी
+        </button>
+        <button onclick="changeLanguage('mr')">
+          ગુજરાતી
+        </button>  
+          
+      </div>
+
+
 
       <div class="live-time" id="liveTime"></div>
 
@@ -54,9 +73,11 @@
 
   <section class="summary-banner">
 
-    <h3>Overall Dispatch Health: GOOD</h3>
+    <h3 id="summaryTitle">
+      Overall Dispatch Health: GOOD
+    </h3>
 
-    <p>
+    <p id ="summaryText">
       85% on-time deliveries achieved this month.
       Operational efficiency remains stable.
     </p>

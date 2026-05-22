@@ -1,4 +1,81 @@
+// =========================
+// TRANSLATIONS
+// =========================
+
+const translations = {
+
+  en:{
+
+    dashboardTitle:
+    "Factory Dispatch Intelligence Dashboard",
+
+    dashboardSubtitle:
+    "Mumbai Plant • Live Monitoring",
+
+    summaryTitle:
+    "Overall Dispatch Health: GOOD",
+
+    summaryText:
+    "85% on-time deliveries achieved this month. Operational efficiency remains stable."
+  },
+
+  hi:{
+
+    dashboardTitle:
+    "फैक्ट्री डिस्पैच इंटेलिजेंस डैशबोर्ड",
+
+    dashboardSubtitle:
+    "मुंबई प्लांट • लाइव मॉनिटरिंग",
+
+    summaryTitle:
+    "कुल डिस्पैच स्थिति: अच्छी",
+
+    summaryText:
+    "इस महीने 85% समय पर डिलीवरी प्राप्त हुई। संचालन स्थिर बना हुआ है।"
+  },
+
+  gu:{
+
+    dashboardTitle:
+    "ફેક્ટરી ડિસ્પેચ ઇન્ટેલિજન્સ ડેશબોર્ડ",
+
+    dashboardSubtitle:
+    "મુંબઈ પ્લાન્ટ • લાઇવ મોનિટરિંગ",
+
+    summaryTitle:
+    "કુલ ડિસ્પેચ સ્થિતિ: સારી",
+
+    summaryText:
+    "આ મહિને 85% સમયસર ડિલિવરી પ્રાપ્ત થઈ. કામગીરી સ્થિર છે."
+  }
+};
+
+// =========================
+// CHANGE LANGUAGE
+// =========================
+
+function changeLanguage(lang){
+
+  document.getElementById("dashboardTitle")
+  .innerText =
+  translations[lang].dashboardTitle;
+
+  document.getElementById("dashboardSubtitle")
+  .innerText =
+  translations[lang].dashboardSubtitle;
+
+  document.getElementById("summaryTitle")
+  .innerText =
+  translations[lang].summaryTitle;
+
+  document.getElementById("summaryText")
+  .innerText =
+  translations[lang].summaryText;
+}
+
+// =========================
 // KPI DATA
+// =========================
 
 const kpiData = {
 
@@ -12,7 +89,9 @@ const kpiData = {
   avgProcessingTime:4.2
 };
 
+// =========================
 // CATEGORY DATA
+// =========================
 
 const categoryData = {
 
@@ -29,18 +108,31 @@ const categoryData = {
   total:[310,275,240,195,230]
 };
 
+// =========================
 // MONTHLY DATA
+// =========================
 
 const monthlyData = {
 
-  labels:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+  labels:[
+    "Jan","Feb","Mar","Apr","May","Jun",
+    "Jul","Aug","Sep","Oct","Nov","Dec"
+  ],
 
-  total:[92,88,105,98,112,120,108,115,130,118,102,62],
+  total:[
+    92,88,105,98,112,120,
+    108,115,130,118,102,62
+  ],
 
-  delayed:[14,11,18,15,19,22,16,20,24,21,14,8]
+  delayed:[
+    14,11,18,15,19,22,
+    16,20,24,21,14,8
+  ]
 };
 
+// =========================
 // TABLE DATA
+// =========================
 
 const tableData = [
 
@@ -85,21 +177,28 @@ const tableData = [
   }
 ];
 
+// =========================
 // LIVE CLOCK
+// =========================
 
 function updateClock(){
 
   const now = new Date();
 
-  document.getElementById("liveTime").innerHTML =
-  now.toLocaleTimeString("en-IN") + " IST";
+  document.getElementById("liveTime")
+  .innerHTML =
+
+  now.toLocaleTimeString("en-IN")
+  + " IST";
 }
 
 setInterval(updateClock,1000);
 
 updateClock();
 
+// =========================
 // COUNTER ANIMATION
+// =========================
 
 function animateValue(id,value,suffix=""){
 
@@ -109,7 +208,8 @@ function animateValue(id,value,suffix=""){
 
   const increment = value / (duration / 16);
 
-  const element = document.getElementById(id);
+  const element =
+  document.getElementById(id);
 
   const timer = setInterval(()=>{
 
@@ -124,7 +224,8 @@ function animateValue(id,value,suffix=""){
 
     element.innerHTML =
 
-      (typeof value === "number" && value % 1 !== 0)
+      (typeof value === "number"
+      && value % 1 !== 0)
 
       ? start.toFixed(1) + suffix
 
@@ -133,18 +234,29 @@ function animateValue(id,value,suffix=""){
   },16);
 }
 
+// =========================
 // KPI RENDER
+// =========================
 
 animateValue("totalDispatches",1250);
+
 animateValue("delayedDispatches",182);
+
 animateValue("avgDelay",2.4," Days");
+
 animateValue("onTimeRate",85,"%");
+
 animateValue("pendingDispatches",47);
+
 animateValue("dispatchEfficiency",92,"%");
+
 animateValue("criticalDelays",23);
+
 animateValue("avgProcessingTime",4.2," hrs");
 
+// =========================
 // BAR CHART
+// =========================
 
 new Chart(document.getElementById("barChart"),{
 
@@ -196,6 +308,7 @@ new Chart(document.getElementById("barChart"),{
         ticks:{
           color:"#8b949e"
         },
+
         grid:{
           color:"rgba(255,255,255,0.05)"
         }
@@ -205,6 +318,7 @@ new Chart(document.getElementById("barChart"),{
         ticks:{
           color:"#8b949e"
         },
+
         grid:{
           color:"rgba(255,255,255,0.05)"
         }
@@ -213,7 +327,9 @@ new Chart(document.getElementById("barChart"),{
   }
 });
 
+// =========================
 // PIE CHART
+// =========================
 
 new Chart(document.getElementById("pieChart"),{
 
@@ -221,7 +337,10 @@ new Chart(document.getElementById("pieChart"),{
 
   data:{
 
-    labels:["On-Time","Delayed"],
+    labels:[
+      "On-Time",
+      "Delayed"
+    ],
 
     datasets:[{
 
@@ -248,7 +367,9 @@ new Chart(document.getElementById("pieChart"),{
   }
 });
 
+// =========================
 // LINE CHART
+// =========================
 
 new Chart(document.getElementById("lineChart"),{
 
@@ -267,7 +388,8 @@ new Chart(document.getElementById("lineChart"),{
 
         borderColor:"#58a6ff",
 
-        backgroundColor:"rgba(88,166,255,0.15)",
+        backgroundColor:
+        "rgba(88,166,255,0.15)",
 
         tension:0.4,
 
@@ -281,7 +403,8 @@ new Chart(document.getElementById("lineChart"),{
 
         borderColor:"#ff6b6b",
 
-        backgroundColor:"rgba(255,107,107,0.12)",
+        backgroundColor:
+        "rgba(255,107,107,0.12)",
 
         tension:0.4,
 
@@ -308,6 +431,7 @@ new Chart(document.getElementById("lineChart"),{
         ticks:{
           color:"#8b949e"
         },
+
         grid:{
           color:"rgba(255,255,255,0.05)"
         }
@@ -317,6 +441,7 @@ new Chart(document.getElementById("lineChart"),{
         ticks:{
           color:"#8b949e"
         },
+
         grid:{
           color:"rgba(255,255,255,0.05)"
         }
@@ -325,7 +450,9 @@ new Chart(document.getElementById("lineChart"),{
   }
 });
 
+// =========================
 // TABLE
+// =========================
 
 function renderTable(data){
 
@@ -339,14 +466,17 @@ function renderTable(data){
     let statusClass = "";
 
     if(item.status==="Critical"){
+
       statusClass="critical";
     }
 
     else if(item.status==="Moderate"){
+
       statusClass="moderate";
     }
 
     else{
+
       statusClass="minor";
     }
 
@@ -363,9 +493,11 @@ function renderTable(data){
         <td>${item.delay}</td>
 
         <td>
+
           <span class="status ${statusClass}">
             ${item.status}
           </span>
+
         </td>
 
       </tr>
@@ -375,25 +507,40 @@ function renderTable(data){
 
 renderTable(tableData);
 
+// =========================
 // SEARCH
+// =========================
 
-document.getElementById("searchInput")
+document
+.getElementById("searchInput")
 .addEventListener("keyup",function(){
 
   const value =
   this.value.toLowerCase();
 
-  const filtered = tableData.filter(item=>
+  const filtered =
+  tableData.filter(item=>
 
-    item.order.toLowerCase().includes(value) ||
-    item.category.toLowerCase().includes(value) ||
-    item.destination.toLowerCase().includes(value)
+    item.order.toLowerCase()
+    .includes(value)
+
+    ||
+
+    item.category.toLowerCase()
+    .includes(value)
+
+    ||
+
+    item.destination.toLowerCase()
+    .includes(value)
   );
 
   renderTable(filtered);
 });
 
+// =========================
 // THEME TOGGLE
+// =========================
 
 const themeBtn =
 document.getElementById("themeToggle");
@@ -422,7 +569,9 @@ themeBtn.addEventListener("click",()=>{
   }
 });
 
+// =========================
 // AI INSIGHTS
+// =========================
 
 async function generateInsights(){
 
@@ -454,7 +603,8 @@ async function generateInsights(){
 
   try{
 
-    const response = await fetch("/api/chat", {
+    const response =
+    await fetch("/api/chat",{
 
       method:"POST",
 
@@ -467,26 +617,34 @@ async function generateInsights(){
       })
     });
 
-    const data = await response.json();
+    const data =
+    await response.json();
 
     const text =
-    data.choices[0].message.content;
+
+      data?.choices?.[0]
+      ?.message?.content ||
+
+      "Unable to generate insights.";
 
     const lines = text
-      .split("\n")
-      .filter(line => line.trim() !== "");
+    .split("\n")
+    .filter(line => line.trim() !== "");
 
     insightsContainer.innerHTML =
 
       lines.map(line =>
 
-        `<div class="insight-item">${line}</div>`
+        `<div class="insight-item">
+          ${line}
+        </div>`
 
       ).join("");
-
   }
 
   catch(error){
+
+    console.error(error);
 
     insightsContainer.innerHTML =
 
@@ -497,3 +655,155 @@ async function generateInsights(){
 }
 
 generateInsights();
+
+// =========================
+// CHATBOT
+// =========================
+
+async function sendMessage(){
+
+  const input =
+  document.getElementById("chatInput");
+
+  const message =
+  input.value.trim();
+
+  if(!message) return;
+
+  const chatMessages =
+  document.getElementById("chatMessages");
+
+  // USER MESSAGE
+
+  chatMessages.innerHTML += `
+
+    <div class="user-message">
+      ${message}
+    </div>
+  `;
+
+  // LOADING
+
+  chatMessages.innerHTML += `
+
+    <div class="bot-message" id="loadingMessage">
+      Thinking...
+    </div>
+  `;
+
+  chatMessages.scrollTop =
+  chatMessages.scrollHeight;
+
+  input.value = "";
+
+  try{
+
+    const response =
+    await fetch("/api/chat",{
+
+      method:"POST",
+
+      headers:{
+        "Content-Type":"application/json"
+      },
+
+      body:JSON.stringify({
+
+        prompt:`
+
+        You are an AI-powered
+        factory operations assistant.
+
+        Dashboard Data:
+
+        - Total Dispatches: 1250
+        - Delayed Dispatches: 182
+        - Avg Delay Time: 2.4 Days
+        - On-Time Rate: 85%
+        - Pending Dispatches: 47
+        - Dispatch Efficiency: 92%
+        - Critical Delays: 23
+
+        Category Delays:
+        - Steel: 38
+        - Cement: 52
+        - Electronics: 29
+        - Machinery: 41
+        - Chemicals: 22
+
+        User Question:
+        ${message}
+
+        Give concise business-focused answers.
+        `
+      })
+    });
+
+    const data =
+    await response.json();
+
+    document
+    .getElementById("loadingMessage")
+    ?.remove();
+
+    const reply =
+
+      data?.choices?.[0]
+      ?.message?.content ||
+
+      "Unable to generate response currently.";
+
+    chatMessages.innerHTML += `
+
+      <div class="bot-message">
+        ${reply}
+      </div>
+    `;
+
+    chatMessages.scrollTop =
+    chatMessages.scrollHeight;
+  }
+
+  catch(error){
+
+    console.error(error);
+
+    document
+    .getElementById("loadingMessage")
+    ?.remove();
+
+    chatMessages.innerHTML += `
+
+      <div class="bot-message">
+        AI assistant unavailable currently.
+      </div>
+    `;
+  }
+}
+
+// =========================
+// SUGGESTION BUTTONS
+// =========================
+
+function askSuggestion(button){
+
+  document.getElementById("chatInput")
+  .value =
+  button.innerText;
+
+  sendMessage();
+}
+
+// =========================
+// ENTER KEY SUPPORT
+// =========================
+
+document
+.getElementById("chatInput")
+.addEventListener("keypress",function(event){
+
+  if(event.key === "Enter"){
+
+    sendMessage();
+  }
+});
