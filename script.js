@@ -430,7 +430,7 @@ async function generateInsights(){
   document.getElementById("aiInsights");
 
   const prompt = `
-  
+
   Analyze this factory dispatch dashboard data and generate 6 short operational insights for factory owners.
 
   KPI Data:
@@ -454,33 +454,18 @@ async function generateInsights(){
 
   try{
 
-    const response = await fetch(
-      "https://openrouter.ai/api/v1/chat/completions",
-      {
+    const response = await fetch("/api/chat", {
 
-        method:"POST",
+      method:"POST",
 
-        headers:{
+      headers:{
+        "Content-Type":"application/json"
+      },
 
-          "Authorization":
-          "Bearer YOUR_OPENROUTER_API_KEY",
-
-          "Content-Type":"application/json"
-        },
-
-        body:JSON.stringify({
-
-          model:"openai/gpt-3.5-turbo",
-
-          messages:[
-            {
-              role:"user",
-              content:prompt
-            }
-          ]
-        })
-      }
-    );
+      body:JSON.stringify({
+        prompt
+      })
+    });
 
     const data = await response.json();
 
@@ -503,12 +488,10 @@ async function generateInsights(){
 
   catch(error){
 
-    console.error(error);
-
     insightsContainer.innerHTML =
 
     `<div class="insight-item">
-      Unable to generate AI insights currently.
+      AI insights unavailable currently.
     </div>`;
   }
 }
