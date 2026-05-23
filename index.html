@@ -1,37 +1,56 @@
-# Complete Updated Project Files
-
-## 1. index.html
-
-```html
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Factory Dispatch Intelligence Dashboard</title>
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>
+    Factory Dispatch Intelligence Dashboard
+  </title>
+
+  <!-- GOOGLE FONTS -->
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
+
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- CHART JS -->
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
+  <!-- CSS -->
+
   <link rel="stylesheet" href="style.css" />
+
 </head>
 
 <body>
 
-  <!-- NAVBAR -->
+  <!-- =========================
+       NAVBAR
+  ========================== -->
 
   <header class="navbar">
 
     <div class="logo-section">
 
-      <div class="logo-box">🏭</div>
+      <div class="logo-box">
+        🏭
+      </div>
 
       <div>
+
         <h1 id="dashboardTitle">
           Factory Dispatch Intelligence Dashboard
         </h1>
@@ -39,11 +58,14 @@
         <p id="dashboardSubtitle">
           Mumbai Plant • Live Monitoring
         </p>
+
       </div>
 
     </div>
 
     <div class="nav-right">
+
+      <!-- LANGUAGE TOGGLE -->
 
       <div class="language-toggle">
 
@@ -61,13 +83,20 @@
 
       </div>
 
-      <div class="live-time" id="liveTime"></div>
+      <!-- LIVE CLOCK -->
+
+      <div
+        class="live-time"
+        id="liveTime"
+      ></div>
 
     </div>
 
   </header>
 
-  <!-- SUMMARY -->
+  <!-- =========================
+       SUMMARY
+  ========================== -->
 
   <section class="summary-banner">
 
@@ -76,112 +105,180 @@
     </h3>
 
     <p id="summaryText">
+
       85% on-time deliveries achieved this month.
       Operational efficiency remains stable.
+
     </p>
 
   </section>
 
-  <!-- METRICS -->
+  <!-- =========================
+       KPI METRICS
+  ========================== -->
 
   <section class="metrics-grid">
 
+    <!-- CARD 1 -->
+
     <div class="metric-card blue">
-      <span class="metric-title" id="metric1Title">
+
+      <span
+        class="metric-title"
+        id="metric1Title"
+      >
         Total Dispatches
       </span>
 
-      <h2 id="totalDispatches">0</h2>
+      <h2 id="totalDispatches">
+        0
+      </h2>
 
       <p id="metric1Desc">
         ↑ 8% this month
       </p>
+
     </div>
 
+    <!-- CARD 2 -->
+
     <div class="metric-card red">
-      <span class="metric-title" id="metric2Title">
+
+      <span
+        class="metric-title"
+        id="metric2Title"
+      >
         Delayed Dispatches
       </span>
 
-      <h2 id="delayedDispatches">0</h2>
+      <h2 id="delayedDispatches">
+        0
+      </h2>
 
       <p id="metric2Desc">
         Needs monitoring
       </p>
+
     </div>
 
+    <!-- CARD 3 -->
+
     <div class="metric-card orange">
-      <span class="metric-title" id="metric3Title">
+
+      <span
+        class="metric-title"
+        id="metric3Title"
+      >
         Avg Delay Time
       </span>
 
-      <h2 id="avgDelay">0</h2>
+      <h2 id="avgDelay">
+        0
+      </h2>
 
       <p id="metric3Desc">
         Operational bottleneck
       </p>
+
     </div>
 
+    <!-- CARD 4 -->
+
     <div class="metric-card green">
-      <span class="metric-title" id="metric4Title">
+
+      <span
+        class="metric-title"
+        id="metric4Title"
+      >
         On-Time Rate
       </span>
 
-      <h2 id="onTimeRate">0</h2>
+      <h2 id="onTimeRate">
+        0
+      </h2>
 
       <p id="metric4Desc">
         Healthy performance
       </p>
+
     </div>
 
+    <!-- CARD 5 -->
+
     <div class="metric-card cyan">
-      <span class="metric-title" id="metric5Title">
+
+      <span
+        class="metric-title"
+        id="metric5Title"
+      >
         Pending Dispatches
       </span>
 
-      <h2 id="pendingDispatches">0</h2>
+      <h2 id="pendingDispatches">
+        0
+      </h2>
 
       <p id="metric5Desc">
         Current dispatch queue
       </p>
+
     </div>
 
+    <!-- CARD 6 -->
+
     <div class="metric-card green">
-      <span class="metric-title" id="metric6Title">
+
+      <span
+        class="metric-title"
+        id="metric6Title"
+      >
         Dispatch Efficiency
       </span>
 
-      <h2 id="dispatchEfficiency">0</h2>
+      <h2 id="dispatchEfficiency">
+        0
+      </h2>
 
       <p id="metric6Desc">
         Excellent workflow
       </p>
+
     </div>
 
   </section>
 
-  <!-- CHARTS -->
+  <!-- =========================
+       CHARTS
+  ========================== -->
 
   <section class="charts-grid">
+
+    <!-- BAR CHART -->
 
     <div class="chart-card">
 
       <div class="chart-header">
+
         <h3 id="chart1Title">
           Delay by Product Category
         </h3>
+
       </div>
 
       <canvas id="barChart"></canvas>
 
     </div>
 
+    <!-- PIE CHART -->
+
     <div class="chart-card">
 
       <div class="chart-header">
+
         <h3 id="chart2Title">
           On-Time vs Delayed
         </h3>
+
       </div>
 
       <canvas id="pieChart"></canvas>
@@ -190,16 +287,20 @@
 
   </section>
 
-  <!-- AI INSIGHTS -->
+  <!-- =========================
+       AI INSIGHTS
+  ========================== -->
 
   <section class="insights-section">
 
     <div class="insights-card">
 
       <div class="chart-header">
+
         <h3 id="insightsTitle">
           AI Operational Insights
         </h3>
+
       </div>
 
       <div id="aiInsights">
@@ -214,7 +315,9 @@
 
   </section>
 
-  <!-- TABLE -->
+  <!-- =========================
+       TABLE
+  ========================== -->
 
   <section class="table-section">
 
@@ -241,11 +344,27 @@
           <thead>
 
             <tr>
-              <th id="th1">Order ID</th>
-              <th id="th2">Category</th>
-              <th id="th3">Destination</th>
-              <th id="th4">Delay Days</th>
-              <th id="th5">Status</th>
+
+              <th id="th1">
+                Order ID
+              </th>
+
+              <th id="th2">
+                Category
+              </th>
+
+              <th id="th3">
+                Destination
+              </th>
+
+              <th id="th4">
+                Delay Days
+              </th>
+
+              <th id="th5">
+                Status
+              </th>
+
             </tr>
 
           </thead>
@@ -260,15 +379,50 @@
 
   </section>
 
-  <!-- CHATBOT -->
+  <!-- =========================
+       CHAT TOGGLE BUTTON
+  ========================== -->
 
-  <div class="chatbot-container">
+  <div
+    class="chat-toggle-btn"
+    onclick="toggleChatbot()"
+  >
+
+    💬
+
+  </div>
+
+  <!-- =========================
+       CHATBOT
+  ========================== -->
+
+  <div
+    class="chatbot-container"
+    id="chatbotContainer"
+  >
+
+    <!-- HEADER -->
 
     <div class="chatbot-header">
-      <h3 id="chatbotTitle">
-        AI Operations Assistant
-      </h3>
+
+      <div class="chat-header-top">
+
+        <h3 id="chatbotTitle">
+          AI Operations Assistant
+        </h3>
+
+        <button
+          class="close-chat-btn"
+          onclick="toggleChatbot()"
+        >
+          ✕
+        </button>
+
+      </div>
+
     </div>
+
+    <!-- SUGGESTIONS -->
 
     <div class="chat-suggestions">
 
@@ -284,15 +438,28 @@
         Which dispatches are critical?
       </button>
 
+      <button onclick="askSuggestion(this)">
+        What operational risks exist?
+      </button>
+
     </div>
 
-    <div class="chat-messages" id="chatMessages">
+    <!-- MESSAGES -->
+
+    <div
+      class="chat-messages"
+      id="chatMessages"
+    >
 
       <div class="bot-message">
+
         Hello! Ask anything about dispatch operations.
+
       </div>
 
     </div>
+
+    <!-- INPUT -->
 
     <div class="chat-input-area">
 
@@ -310,13 +477,20 @@
 
   </div>
 
+  <!-- =========================
+       FOOTER
+  ========================== -->
+
   <footer class="footer">
+
     Factory Dispatch Dashboard • AI Powered • 2026
+
   </footer>
+
+  <!-- JAVASCRIPT -->
 
   <script src="script.js"></script>
 
 </body>
-</html>
-```
 
+</html>
