@@ -340,6 +340,21 @@ async function sendMessage(){
   }
 }
 
+// =========================
+// CHATBOT TOGGLE
+// =========================
+
+function toggleChatbot(){
+
+  const chatbot =
+
+  document.getElementById(
+    "chatbotContainer"
+  );
+
+  chatbot.classList.toggle("active");
+}
+
 function askSuggestion(button){
 
   document.getElementById("chatInput")
