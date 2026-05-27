@@ -596,7 +596,8 @@ tr:hover{
   right:20px;
   bottom:100px;
 
-  width:350px;
+  width:380px;
+  height:550px;
 
   background:var(--card);
 
@@ -604,7 +605,17 @@ tr:hover{
 
   border-radius:20px;
 
-  overflow:hidden;
+  backdrop-filter:blur(14px);
+
+  overflow:auto;
+
+  resize:both;
+
+  min-width:320px;
+  min-height:420px;
+
+  max-width:700px;
+  max-height:85vh;
 
   z-index:9999;
 
@@ -632,6 +643,28 @@ tr:hover{
   translateY(0)
   scale(1);
 }
+
+/* =========================
+   CHATBOT SCROLLBAR
+========================= */
+
+.chatbot-container::-webkit-scrollbar,
+.chat-messages::-webkit-scrollbar{
+
+  width:8px;
+}
+
+.chatbot-container::-webkit-scrollbar-thumb,
+.chat-messages::-webkit-scrollbar-thumb{
+
+  background:rgba(255,255,255,0.15);
+
+  border-radius:10px;
+}
+
+/* =========================
+   CHAT HEADER
+========================= */
 
 .chatbot-header{
 
@@ -679,6 +712,10 @@ tr:hover{
   background:rgba(255,255,255,0.16);
 }
 
+/* =========================
+   CHAT SUGGESTIONS
+========================= */
+
 .chat-suggestions{
 
   padding:15px;
@@ -714,6 +751,10 @@ tr:hover{
   background:rgba(88,166,255,0.22);
 }
 
+/* =========================
+   CHAT MESSAGES
+========================= */
+
 .chat-messages{
 
   height:260px;
@@ -736,11 +777,13 @@ tr:hover{
 
   border-radius:14px;
 
-  line-height:1.6;
+  line-height:1.7;
 
   font-size:14px;
 
   max-width:90%;
+
+  word-wrap:break-word;
 }
 
 .bot-message{
@@ -756,6 +799,10 @@ tr:hover{
 
   align-self:flex-end;
 }
+
+/* =========================
+   CHAT INPUT
+========================= */
 
 .chat-input-area{
 
@@ -893,12 +940,20 @@ tr:hover{
 
   .chatbot-container{
 
+    resize:none;
+
     width:calc(100% - 20px);
 
     left:10px;
     right:10px;
 
     bottom:85px;
+
+    min-width:auto;
+
+    max-width:none;
+
+    min-height:420px;
   }
 
   .chat-toggle-btn{
@@ -947,58 +1002,5 @@ tr:hover{
   .chatbot-header h3{
 
     font-size:16px;
-  }
-
-  /* =========================
-   RESIZABLE CHATBOT
-========================= */
-
-  .chatbot-container{
-
-    resize:both;
-
-    overflow:auto;
-
-    min-width:320px;
-
-    min-height:500px;
-
-    max-width:600px;
-
-    max-height:80vh;
-  }
-
-/* CUSTOM SCROLLBAR */
-
-  .chatbot-container::-webkit-scrollbar,
-  .chat-messages::-webkit-scrollbar{
-
-    width:8px;
-  }
-
-  .chatbot-container::-webkit-scrollbar-thumb,
-  .chat-messages::-webkit-scrollbar-thumb{
-
-    background:rgba(255,255,255,0.15);
-
-    border-radius:10px;
-  }
-
-/* MOBILE */
-
-  @media(max-width:768px){
-
-    .chatbot-container{
-
-      resize:none;
-
-      width:calc(100% - 20px);
-
-      min-width:auto;
-
-      max-width:none;
-
-      min-height:420px;
-    }
   }
 }
