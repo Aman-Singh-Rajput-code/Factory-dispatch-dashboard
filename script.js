@@ -412,6 +412,136 @@ async function sendMessage(){
 
   if(!message) return;
 
+  const lowerMessage =
+  message.toLowerCase();
+
+  // =========================
+  // DOMAIN KEYWORDS
+  // =========================
+
+  const domainKeywords = [
+
+    "dispatch",
+    "factory",
+    "delay",
+    "shipment",
+    "delivery",
+    "inventory",
+    "operations",
+    "logistics",
+    "warehouse",
+    "transport",
+    "efficiency",
+    "pending",
+    "orders",
+    "supply chain",
+    "dispatches",
+    "plant",
+    "stock"
+  ];
+
+  // =========================
+  // BLOCKED KEYWORDS
+  // =========================
+
+  const blockedKeywords = [
+
+    "code",
+    "coding",
+    "programming",
+    "python",
+    "java",
+    "javascript",
+    "c++",
+    "html",
+    "css",
+    "react",
+    "node",
+    "sql",
+    "fibonacci",
+    "algorithm",
+    "array",
+    "binary tree",
+    "linked list",
+    "machine learning",
+    "deep learning",
+    "logistic regression",
+    "regression",
+    "neural network",
+    "math",
+    "physics",
+    "chemistry",
+    "ipl",
+    "movie",
+    "song",
+    "anime",
+    "cricket",
+    "football",
+    "who won",
+    "tutorial",
+    "homework"
+  ];
+
+  // =========================
+  // CHECK DOMAIN MATCH
+  // =========================
+
+  const hasDomainKeyword =
+
+  domainKeywords.some(keyword=>
+
+    lowerMessage.includes(keyword)
+  );
+
+  // =========================
+  // CHECK BLOCKED CONTENT
+  // =========================
+
+  const hasBlockedKeyword =
+
+  blockedKeywords.some(keyword=>
+
+    lowerMessage.includes(keyword)
+  );
+
+  // =========================
+  // GUARDRAIL LOGIC
+  // =========================
+
+  if(!hasDomainKeyword || hasBlockedKeyword){
+
+    const chatMessages =
+    document.getElementById("chatMessages");
+
+    chatMessages.innerHTML += `
+
+      <div class="user-message">
+
+        ${message}
+
+      </div>
+
+      <div class="bot-message">
+
+        I can only assist with factory dispatch,
+        logistics, inventory, shipment,
+        operational efficiency, and dashboard-related queries.
+
+      </div>
+    `;
+
+    input.value = "";
+
+    chatMessages.scrollTop =
+    chatMessages.scrollHeight;
+
+    return;
+  }
+
+  // =========================
+  // CONTINUE NORMAL FLOW
+  // =========================
+
   const chatMessages =
   document.getElementById("chatMessages");
 
@@ -459,9 +589,12 @@ async function sendMessage(){
         You are an AI-powered
         factory operations assistant.
 
-        Provide concise professional responses.
+        STRICT RULES:
 
-        Avoid markdown symbols like ** or ##.
+        - ONLY answer factory/logistics/dispatch questions.
+        - NEVER answer coding/programming/general knowledge questions.
+        - Keep responses concise and professional.
+        - Avoid markdown formatting.
 
         Dashboard Data:
 

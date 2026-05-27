@@ -948,4 +948,57 @@ tr:hover{
 
     font-size:16px;
   }
+
+  /* =========================
+   RESIZABLE CHATBOT
+========================= */
+
+  .chatbot-container{
+
+    resize:both;
+
+    overflow:auto;
+
+    min-width:320px;
+
+    min-height:500px;
+
+    max-width:600px;
+
+    max-height:80vh;
+  }
+
+/* CUSTOM SCROLLBAR */
+
+  .chatbot-container::-webkit-scrollbar,
+  .chat-messages::-webkit-scrollbar{
+
+    width:8px;
+  }
+
+  .chatbot-container::-webkit-scrollbar-thumb,
+  .chat-messages::-webkit-scrollbar-thumb{
+
+    background:rgba(255,255,255,0.15);
+
+    border-radius:10px;
+  }
+
+/* MOBILE */
+
+  @media(max-width:768px){
+
+    .chatbot-container{
+
+      resize:none;
+
+      width:calc(100% - 20px);
+
+      min-width:auto;
+
+      max-width:none;
+
+      min-height:420px;
+    }
+  }
 }
