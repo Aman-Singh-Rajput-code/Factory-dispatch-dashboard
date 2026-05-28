@@ -607,7 +607,9 @@ tr:hover{
 
   backdrop-filter:blur(14px);
 
-  overflow:auto;
+  overflow:hidden;
+
+  
 
   resize:both;
 
@@ -631,6 +633,8 @@ tr:hover{
   scale(0.95);
 
   transition:0.3s;
+  display:flex;
+  flex-direction:column;
 }
 
 .chatbot-container.active{
@@ -643,209 +647,178 @@ tr:hover{
   translateY(0)
   scale(1);
 }
+/* EXPANDED MODE */
+.chatbot-container.expanded{
 
-/* =========================
-   CHATBOT SCROLLBAR
-========================= */
+  width: 700px;;
+  height: 80vh;
 
-.chatbot-container::-webkit-scrollbar,
-.chat-messages::-webkit-scrollbar{
-
-  width:8px;
+  left:5%;
+  right:5%;
+  bottom:10vh;
 }
-
-.chatbot-container::-webkit-scrollbar-thumb,
-.chat-messages::-webkit-scrollbar-thumb{
-
-  background:rgba(255,255,255,0.15);
-
-  border-radius:10px;
-}
-
-/* =========================
-   CHAT HEADER
-========================= */
-
+/*====================
+    chat Header
+====================*/  
 .chatbot-header{
-
   padding:16px 20px;
-
   border-bottom:1px solid var(--border);
-
   background:rgba(88,166,255,0.08);
-}
+}    
 
 .chat-header-top{
-
   display:flex;
-
   justify-content:space-between;
-
   align-items:center;
 }
-
+.chat-left-controls{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
 .chatbot-header h3{
-
   font-size:18px;
 }
-
-.close-chat-btn{
-
+/* Resize Button */
+.resize-chat-btn{
   width:34px;
   height:34px;
-
   border:none;
-
   border-radius:10px;
-
   background:rgba(255,255,255,0.08);
-
   color:white;
-
   cursor:pointer;
-
   transition:0.3s;
+  font-size:16px;
 }
-
-.close-chat-btn:hover{
-
+.resize-chat-btn:hover{
   background:rgba(255,255,255,0.16);
 }
-
-/* =========================
-   CHAT SUGGESTIONS
-========================= */
-
+/* Close Button */
+.close-chat-btn{
+  width:34px;
+  height:34px;
+  border:none;
+  border-radius:10px;
+  background:rgba(255,255,255,0.08);
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+  font-size:16px;
+}
+.close-chat-btn:hover{
+  background:rgba(255,255,255,0.16);
+}
+/*====================
+    Chat Suggestions
+====================*/
 .chat-suggestions{
-
   padding:15px;
-
   display:flex;
-
   flex-wrap:wrap;
-
   gap:10px;
 }
-
 .chat-suggestions button{
-
   padding:8px 12px;
-
   border:none;
-
   border-radius:20px;
-
   background:rgba(88,166,255,0.12);
-
   color:var(--text);
-
   cursor:pointer;
-
   font-size:12px;
-
   transition:0.3s;
 }
-
 .chat-suggestions button:hover{
-
   background:rgba(88,166,255,0.22);
-}
-
-/* =========================
-   CHAT MESSAGES
-========================= */
-
+} 
+/*====================
+    Chat Messages
+====================*/
 .chat-messages{
-
-  height:260px;
-
+  flex:1;
   overflow-y:auto;
-
   padding:15px;
-
   display:flex;
-
   flex-direction:column;
-
   gap:10px;
 }
-
 .bot-message,
 .user-message{
-
   padding:12px 14px;
-
   border-radius:14px;
-
   line-height:1.7;
-
   font-size:14px;
-
   max-width:90%;
-
   word-wrap:break-word;
 }
-
 .bot-message{
-
   background:rgba(88,166,255,0.12);
-
   align-self:flex-start;
 }
-
 .user-message{
-
   background:rgba(63,185,80,0.12);
-
   align-self:flex-end;
 }
-
-/* =========================
-   CHAT INPUT
-========================= */
-
+/*====================
+    Chat Input Area
+====================*/
 .chat-input-area{
-
   display:flex;
-
   border-top:1px solid var(--border);
 }
-
 .chat-input-area input{
-
   flex:1;
-
   padding:14px;
-
   border:none;
-
   background:transparent;
-
   color:white;
-
   outline:none;
-
   font-size:14px;
 }
-
 .chat-input-area button{
-
   padding:14px 18px;
-
   border:none;
-
   background:var(--blue);
-
   color:white;
-
   cursor:pointer;
-
   transition:0.3s;
 }
-
 .chat-input-area button:hover{
-
   opacity:0.9;
+} 
+/*====================
+    Chatbot Scrollbar
+====================*/
+.chatbot-container::-webkit-scrollbar,
+.chat-messages::-webkit-scrollbar{
+  width:8px;
+}
+.chatbot-container::-webkit-scrollbar-thumb,
+.chat-messages::-webkit-scrollbar-thumb{
+  background:rgba(255,255,255,0.15);
+  border-radius:10px;
+}
+/*====================
+    Mobie
+====================*/
+@media(max-width:768px){
+  .chatbot-container{
+    resize:none;
+    width:calc(100% - 20px);
+    left:10px;
+    right:10px;
+    bottom:85px;
+    min-width:auto;
+    max-width:none;
+    min-height:420px;
+  }
+  .chat-toggle-btn{
+    width:58px;
+    height:58px;
+    font-size:24px;
+    right:15px;
+    bottom:15px;
+  }
 }
 
 /* =========================
@@ -939,6 +912,7 @@ tr:hover{
   }
 
   .chatbot-container{
+
 
     resize:none;
 
