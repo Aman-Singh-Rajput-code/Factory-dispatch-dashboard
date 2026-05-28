@@ -699,7 +699,6 @@ function askSuggestion(button){
 
   sendMessage();
 }
-
 // =========================
 // ENTER KEY SUPPORT
 // =========================
@@ -713,3 +712,40 @@ document
     sendMessage();
   }
 });
+
+// =========================
+// CHAT SIZE TOGGLE
+// =========================
+
+function toggleChatSize(){
+
+  const chatbot = document.querySelector(
+    ".chatbot-container"
+  );
+
+  const resizeBtn = document.querySelector(
+    ".resize-chat-btn"
+  );
+
+  if(!chatbot) return;
+
+  chatbot.classList.toggle(
+    "expanded"
+  );
+
+  // CHANGE ICON
+
+  if(
+    chatbot.classList.contains(
+      "expanded"
+    )
+  ){
+
+    resizeBtn.innerHTML = "🗗";
+
+  }else{
+
+    resizeBtn.innerHTML = "⤢";
+  }
+}
+;
